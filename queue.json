@@ -1,0 +1,75 @@
+[
+  {
+    "id": "20261210-141135-about-the-workflow-v2",
+    "idea": "about-the-workflow-v2",
+    "status": "pending_review",
+    "created": "2026-12-10T12:11:35.406070+00:00",
+    "title": "This Short edited itself: idea to video in minutes",
+    "caption": "This Short was voiced, captioned and edited automatically. Your team only approves it.",
+    "hashtags": [
+      "#automation",
+      "#ai",
+      "#shorts",
+      "#contentcreation",
+      "#reels"
+    ],
+    "duration_s": 40.9,
+    "format": "1080x1920 MP4 (9:16)",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "music": "synthpop",
+    "theme": "indigo",
+    "files": {
+      "video": "video.mp4",
+      "captions_srt": "captions.srt",
+      "thumbnail": "thumb.jpg"
+    }
+  },
+  {
+    "id": "20261210-140905-ai-for-small-business",
+    "idea": "ai_for_small_business",
+    "status": "pending_review",
+    "created": "2026-12-10T12:09:05.937605+00:00",
+    "title": "3 AI Hacks to Save 10 Hours a Week",
+    "caption": "Work smarter, not harder! Discover how small businesses are saving hours each week using simple AI tools.",
+    "hashtags": [
+      "#SmallBusinessTips",
+      "#AITools",
+      "#ProductivityHacks",
+      "#BusinessGrowth"
+    ],
+    "duration_s": 42.4,
+    "format": "1080x1920 MP4 (9:16)",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "music": "synthpop",
+    "theme": "mint",
+    "files": {
+      "video": "video.mp4",
+      "captions_srt": "captions.srt",
+      "thumbnail": "thumb.jpg"
+    }
+  },
+  {
+    "id": "20261210-141212-habits",
+    "idea": "habits",
+    "status": "pending_review",
+    "created": "2026-12-10T12:12:12.855066+00:00",
+    "title": "3 Simple Habits That Save You 1 Hour Every Day",
+    "caption": "Start saving time today with these three easy micro-habits. Which one will you try first?",
+    "hashtags": [
+      "#productivity",
+      "#timehacks",
+      "#habits",
+      "#lifetips"
+    ],
+    "duration_s": 39.6,
+    "format": "1080x1920 MP4 (9:16)",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "music": "house",
+    "theme": "mint",
+    "files": {
+      "video": "video.mp4",
+      "captions_srt": "captions.srt",
+      "thumbnail": "thumb.jpg"
+    }
+  }
+]

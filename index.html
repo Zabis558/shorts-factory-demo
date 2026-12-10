@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Factory · Review Queue</title>
+<meta name="description" content="AI short-video workflow: idea to script, voiceover, edited vertical video and captions, with a team review queue and hand-off to publishing.">
+<script>window.STATIC_MODE=true</script>
+<style>
+:root{--bg:#f5f6fb;--panel:#fff;--ink:#121527;--muted:#5f6578;--line:#e2e5ef;--brand:#5b4cf0;--brand2:#13b8d6;
+ --ok:#0e8a5f;--okbg:#e4f6ee;--bad:#c2392b;--badbg:#fdeceb;--warn:#9a5b00;--warnbg:#fff2dc;--chip:#eef0f7;--shadow:0 1px 2px rgba(18,21,39,.05),0 8px 28px rgba(18,21,39,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f1c;--panel:#161a2c;--ink:#e9ecf7;--muted:#9aa1b9;--line:#262b42;--brand:#8b7dff;--brand2:#3fd6f0;
+ --ok:#4fd1a1;--okbg:#10342a;--bad:#ff8577;--badbg:#3b1b18;--warn:#ffbe5c;--warnbg:#3a2a10;--chip:#21263c;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.3)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.banner{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;text-align:center;font-size:13px;padding:8px 16px;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{padding:26px 0 8px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}.sub{margin:4px 0 0;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650}
+.flow b{color:var(--brand)}
+.new{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.new input{flex:1;min-width:220px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;background:var(--brand);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-size:13px;color:var(--muted);width:100%}
+.tabs{display:flex;gap:6px;margin:20px 0 12px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:650;font-size:13px;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.phone{background:#000;display:flex;justify-content:center}
+.phone video{width:100%;max-width:300px;aspect-ratio:9/16;display:block;background:#000}
+.body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title{font-weight:750;font-size:16px;line-height:1.3}
+.meta{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:650;color:var(--muted)}
+.st{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:750}
+.st.pending_review{background:var(--warnbg);color:var(--warn)}.st.approved{background:var(--okbg);color:var(--ok)}.st.rejected{background:var(--badbg);color:var(--bad)}.st.generating{background:var(--chip);color:var(--muted)}.st.failed{background:var(--badbg);color:var(--bad)}
+.cap{font-size:14px}
+.note{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.actions .btn{flex:1}
+details{font-size:13px}summary{cursor:pointer;color:var(--brand);font-weight:650}
+pre{background:#0b0e18;color:#c9d3ee;border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:240px;white-space:pre-wrap;word-break:break-word}
+.links a{color:var(--brand);font-size:13px;font-weight:650;margin-right:12px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 16px 40px}
+</style>
+</head>
+<body>
+<div class="banner" id="banner">Shorts Factory · AI short-video workflow with a human review step</div>
+<div class="wrap">
+<header>
+  <div><h1>Review queue</h1><p class="sub">Every generated video waits here. Your team approves it before it goes to publishing.</p></div>
+  <button class="btn ghost" id="refresh">↻ Refresh</button>
+</header>
+<div class="flow"><span><b>1</b> Idea</span><span><b>2</b> AI script + caption</span><span><b>3</b> Voiceover</span><span><b>4</b> Edited 9:16 video + music</span><span><b>5</b> Word-timed captions</span><span><b>6</b> Team review</span><span><b>7</b> Hand-off to publishing</span></div>
+<div class="new">
+  <input id="idea" placeholder="Type an idea, e.g. “5 mistakes first-time founders make”" maxlength="200">
+  <button class="btn" id="gen">Generate video</button>
+  <div class="msg" id="genmsg">Takes about 3–4 minutes. The finished video appears below as “pending review”.</div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</div>
+<footer id="foot">Shorts Factory · videos are generated automatically, approved by people.</footer>
+<script>
+const STATIC = !!window.STATIC_MODE;
+let items=[], filter="pending_review";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const media=(m,f)=>STATIC?`media/${m.id}/${f}`:`/media/${m.id}/${f}`;
+const LABEL={pending_review:"Pending review",approved:"Approved",rejected:"Rejected",generating:"Generating…",failed:"Failed"};
+
+async function load(){
+  if(STATIC){ if(!items.length){items=await (await fetch("queue.json")).json();
+      try{const saved=JSON.parse(localStorage.getItem("sf_demo")||"{}");items.forEach(m=>{if(saved[m.id])Object.assign(m,saved[m.id])})}catch(e){}} }
+  else items=await (await fetch("/api/queue")).json();
+  render();
+}
+function persist(){if(!STATIC)return;try{const s={};items.forEach(m=>{if(m.status!=="pending_review")s[m.id]={status:m.status,review:m.review,payload:m.payload}});localStorage.setItem("sf_demo",JSON.stringify(s))}catch(e){}}
+function render(){
+  const counts={pending_review:0,approved:0,rejected:0};items.forEach(m=>{if(counts[m.status]!==undefined)counts[m.status]++});
+  $("#tabs").innerHTML=[["pending_review","Pending"],["approved","Approved"],["rejected","Rejected"],["all","All"]].map(([k,l])=>
+    `<button class="tab ${filter===k?"on":""}" data-f="${k}">${l}${k!=="all"?` · ${counts[k]}`:` · ${items.length}`}</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+  const list=items.filter(m=>filter==="all"||m.status===filter);
+  $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="meta">Nothing here yet.</p>`;
+  list.forEach(m=>{const a=document.querySelector(`[data-ok="${m.id}"]`),r=document.querySelector(`[data-no="${m.id}"]`);
+    if(a)a.onclick=()=>review(m,"approve");if(r)r.onclick=()=>review(m,"reject")});
+}
+function card(m){
+  const ready=m.files&&m.files.video;
+  return `<div class="card">
+   <div class="phone">${ready?`<video controls preload="metadata" playsinline poster="${media(m,"thumb.jpg")}" src="${media(m,"video.mp4")}"></video>`:`<div style="aspect-ratio:9/16;width:100%;max-width:300px;display:flex;align-items:center;justify-content:center;color:#888">${esc(LABEL[m.status]||m.status)}</div>`}</div>
+   <div class="body">
+    <div><span class="st ${m.status}">${esc(LABEL[m.status]||m.status)}</span></div>
+    <div class="title">${esc(m.title||m.idea)}</div>
+    <div class="meta">Idea: “${esc(m.idea)}”${m.duration_s?` · ${m.duration_s}s · ${esc(m.format||"")}`:""}</div>
+    ${m.caption?`<div class="cap">${esc(m.caption)}</div>`:""}
+    ${m.hashtags?`<div class="chips">${m.hashtags.map(h=>`<span class="chip">${esc(h)}</span>`).join("")}</div>`:""}
+    ${ready?`<div class="links"><a href="${media(m,"video.mp4")}" download>Video</a><a href="${media(m,"captions.srt")}" download>Captions (.srt)</a><a href="${media(m,"thumb.jpg")}" download>Thumbnail</a></div>`:""}
+    ${m.error?`<div class="meta" style="color:var(--bad)">${esc(m.error)}</div>`:""}
+    ${m.status==="pending_review"?`<input class="note" id="note-${m.id}" placeholder="Note for the team (optional)">
+      <div class="actions"><button class="btn bad" data-no="${m.id}">✕ Reject</button><button class="btn ok" data-ok="${m.id}">✓ Approve &amp; send</button></div>`:""}
+    ${m.review?`<div class="meta">${m.status==="approved"?"Approved":"Rejected"} by ${esc(m.review.by)}${m.review.note?`: “${esc(m.review.note)}”`:""}</div>`:""}
+    ${m.payload?`<details open><summary>Sent to publishing system</summary><pre>${esc(JSON.stringify(m.payload,null,2))}</pre></details>`:""}
+   </div></div>`;
+}
+async function review(m,decision){
+  const note=(document.getElementById("note-"+m.id)||{}).value||"";
+  if(STATIC){
+    m.status=decision==="approve"?"approved":"rejected";m.review={by:"demo reviewer",note,at:new Date().toISOString()};
+    if(decision==="approve"){const base=location.href.replace(/[^/]*$/,"")+`media/${m.id}`;
+      m.payload={event:"video.approved",id:m.id,title:m.title,caption:m.caption,hashtags:m.hashtags,duration_s:m.duration_s,format:m.format,
+        video_url:`${base}/video.mp4`,thumbnail_url:`${base}/thumb.jpg`,captions_srt_url:`${base}/captions.srt`,approved_by:"demo reviewer",approved_at:m.review.at,note}}
+    persist();filter=m.status;render();return;
+  }
+  const r=await fetch(`/api/review/${m.id}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({decision,note,by:"reviewer"})});
+  const j=await r.json();if(j.payload)m.payload=j.payload;await load();
+}
+$("#gen").onclick=async()=>{
+  const idea=$("#idea").value.trim();if(!idea){$("#idea").focus();return}
+  if(STATIC){$("#genmsg").innerHTML="<b>Live generation is turned off in this public demo</b> to keep it free. In the real setup this button starts the workflow and the finished video lands here in about 3–4 minutes.";return}
+  $("#gen").disabled=true;$("#genmsg").textContent="Started… the video appears here when it's ready.";
+  await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idea})});
+  $("#gen").disabled=false;setTimeout(load,4000);
+};
+$("#refresh").onclick=load;
+if(!STATIC)setInterval(load,15000);
+if(STATIC){$("#banner").textContent="Live demo · real videos made by the workflow · approving here only simulates the hand-off";
+  try{localStorage.removeItem("sf_demo_unused")}catch(e){}}
+load();
+</script>
+</body>
+</html>
